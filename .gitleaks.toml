@@ -1,0 +1,19 @@
+# Gitleaks configuration: default ruleset + proxy app MITM secrets
+title = "Proxy-rules-public gitleaks config"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "mitm-ca-p12"
+description = "MITM CA certificate with private key (Loon / Shadowrocket / Surge ca-p12)"
+regex = '''(?im)^\s*ca-p12\s*=\s*([A-Za-z0-9+/=]{64,})'''
+secretGroup = 1
+keywords = ["ca-p12"]
+
+[[rules]]
+id = "mitm-ca-passphrase"
+description = "MITM CA passphrase (Loon / Shadowrocket / Surge ca-passphrase)"
+regex = '''(?im)^\s*ca-passphrase\s*=\s*(\S+)'''
+secretGroup = 1
+keywords = ["ca-passphrase"]
