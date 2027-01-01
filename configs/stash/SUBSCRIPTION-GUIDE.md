@@ -23,7 +23,7 @@ Ce dépôt contient uniquement des **règles de routage**. Pour utiliser une sub
 
 ### Méthode 1 : Subscription URL simple (affichage des infos uniquement)
 
-Dans le fichier `complete.yaml`, ligne 9, décommentez et remplissez :
+Dans le fichier `complete.yaml`, décommentez et remplissez :
 
 ```yaml
 # Subscription Configuration
@@ -36,7 +36,7 @@ subscribe-url: "https://your-provider.com/api/v1/client/subscribe?token=YOUR-TOK
 
 ### Méthode 2 : Proxy Provider (chargement automatique des serveurs)
 
-Dans la section `proxy-providers` (ligne 100), décommentez et configurez :
+Dans la section `proxy-providers`, remplacez `{}` par votre fournisseur :
 
 ```yaml
 proxy-providers:
@@ -51,7 +51,7 @@ proxy-providers:
       url: http://www.google.com/generate_204
 ```
 
-Puis dans le groupe `Auto` (ligne 160), décommentez :
+Puis décommentez le groupe `Auto`, et `Auto` dans le groupe `PROXY` :
 
 ```yaml
   - name: Auto
@@ -114,7 +114,7 @@ Les configurations de ce dépôt fonctionnent avec :
 
 ### Scénario C : Vous voulez juste les règles de routage
 
-Utilisez les fichiers tels quels et ajoutez vos proxies manuellement dans la section `proxies:` (ligne 112+).
+Utilisez les fichiers tels quels et ajoutez vos proxies manuellement dans la section `proxies:`.
 
 ---
 
@@ -139,4 +139,4 @@ Ce dépôt (proxy-rules) fournit uniquement :
 
 ---
 
-**Dernière mise à jour :** Novembre 2025
+**Dernière mise à jour :** Décembre 2026

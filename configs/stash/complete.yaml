@@ -1,100 +1,27 @@
 # Stash Complete Configuration
 # Proxy Rules Collection by lwmmedia
-# Last Updated: November 10, 2025
+# Last Updated: December 31, 2026
 # Repository: https://github.com/lwmmedia/Proxy-rules-public
+# Default: no outbound proxy, secure resolver + local blocker
 
-# Subscription Configuration
-# Uncomment and fill in your proxy provider's subscription URL
-# This displays traffic usage, remaining quota, and expiration date
+# Uncomment to display your provider's quota and expiration date
 # subscribe-url: "https://your-provider.com/api/v1/client/subscribe?token=your-token"
 
-# Port configuration
-port: 7890
-socks-port: 7891
-mixed-port: 7892
-
-# Allow connections from LAN
-allow-lan: false
-
-# Bind address for LAN connections
-# bind-address: "*"
-
-# Operating mode: rule, global, direct
 mode: rule
-
-# Log level: info, warning, error, debug, silent
 log-level: info
 
-# IPv6 support
-ipv6: false
-
-# External controller
-external-controller: 127.0.0.1:9090
-
-# External UI
-# external-ui: folder
-
-# Secret for API authentication
-# secret: ""
-
-# DNS Configuration
 dns:
-  enable: true
-  listen: 0.0.0.0:53
-  ipv6: false
-  enhanced-mode: fake-ip
-  fake-ip-range: 198.18.0.1/16
-  fake-ip-filter:
-    - "*.lan"
-    - "*.localdomain"
-    - "*.example"
-    - "*.invalid"
-    - "*.localhost"
-    - "*.test"
-    - "*.local"
-    - "*.home.arpa"
-    - "time.*.com"
-    - "time.*.gov"
-    - "time.*.edu.cn"
-    - "time.*.apple.com"
-    - "time1.*.com"
-    - "time2.*.com"
-    - "time3.*.com"
-    - "time4.*.com"
-    - "time5.*.com"
-    - "time6.*.com"
-    - "time7.*.com"
-    - "ntp.*.com"
-    - "ntp1.*.com"
-    - "ntp2.*.com"
-    - "ntp3.*.com"
-    - "ntp4.*.com"
-    - "ntp5.*.com"
-    - "ntp6.*.com"
-    - "ntp7.*.com"
-    - "*.time.edu.cn"
-    - "*.ntp.org.cn"
-    - "+.pool.ntp.org"
-    - "time1.cloud.tencent.com"
+  # Bootstrap only: resolves the DoH hostnames below (plain IPs required)
   default-nameserver:
-    - 1.1.1.1
-    - 8.8.8.8
+    - 1.1.1.2
+    - 1.0.0.2
+  # Cloudflare Security + DNS4EU Protective (Quad9 refuses queries from the Freebox)
   nameserver:
-    - https://9.9.9.9/dns-query
-    - tls://security.cloudflare-dns.com:853
-  fallback:
-    - https://dns.google/dns-query
-    - https://cloudflare-dns.com/dns-query
-    - https://dns.quad9.net/dns-query
-  fallback-filter:
-    geoip: true
-    geoip-code: FR
-    ipcidr:
-      - 240.0.0.0/4
+    - 'https://security.cloudflare-dns.com/dns-query'
+    - 'https://protective.joindns4.eu/dns-query'
 
-# Proxy Providers
-# Automatically load proxy servers from subscription URL
-proxy-providers:
+# Proxy providers: remove "{}" when you uncomment the example
+proxy-providers: {}
   # Example: Uncomment and configure with your provider's subscription URL
   # my-provider:
   #   type: http
@@ -106,9 +33,8 @@ proxy-providers:
   #     interval: 600
   #     url: http://www.google.com/generate_204
 
-# Proxies
-# Add your proxy servers here manually (alternative to proxy-providers)
-proxies:
+# Proxies: remove "[]" when you uncomment an example
+proxies: []
   # Example Shadowsocks
   # - name: "US-West"
   #   type: ss
@@ -142,179 +68,157 @@ proxies:
   #   ws-opts:
   #     path: /path
 
-# Proxy Groups
+# Proxy groups: DIRECT until real nodes exist
 proxy-groups:
   - name: PROXY
     type: select
     proxies:
-      - Auto
       - DIRECT
+      # - Auto
 
-  - name: Auto
-    type: url-test
-    url: http://www.google.com/generate_204
-    interval: 300
-    tolerance: 50
-    # Option 1: Use proxy-providers (recommended for subscriptions)
-    # use:
-    #   - my-provider
-    # Option 2: Manually list proxy names
-    proxies:
-      # - US-West
-      # - US-East
-      # - US-Central
+  # Uncomment with a provider or node names, then uncomment Auto above
+  # - name: Auto
+  #   type: url-test
+  #   url: http://www.google.com/generate_204
+  #   interval: 300
+  #   tolerance: 50
+  #   use:
+  #     - my-provider
 
-  # Streaming Services
   - name: YouTube
     type: select
     proxies:
-      - PROXY
-      - Auto
       - DIRECT
+      - PROXY
 
   - name: Netflix
     type: select
     proxies:
-      - PROXY
-      - Auto
       - DIRECT
+      - PROXY
 
-  # Social Media
   - name: Telegram
     type: select
     proxies:
-      - PROXY
-      - Auto
       - DIRECT
+      - PROXY
 
   - name: Discord
     type: select
     proxies:
-      - PROXY
-      - Auto
       - DIRECT
+      - PROXY
 
   - name: Twitter
     type: select
     proxies:
-      - PROXY
-      - Auto
       - DIRECT
+      - PROXY
 
-  # Global Tech Services
   - name: Google
     type: select
     proxies:
-      - PROXY
-      - Auto
       - DIRECT
+      - PROXY
 
   - name: Microsoft
     type: select
     proxies:
-      - PROXY
-      - Auto
       - DIRECT
+      - PROXY
 
-# Rule Providers
 rule-providers:
-  # Streaming Services
   youtube:
     type: http
     behavior: classical
+    format: text
     url: https://raw.githubusercontent.com/lwmmedia/Proxy-rules-public/main/rules/streaming/youtube.list
-    path: ./ruleset/youtube.yaml
+    path: ./ruleset/youtube.list
     interval: 86400
 
   netflix:
     type: http
     behavior: classical
+    format: text
     url: https://raw.githubusercontent.com/lwmmedia/Proxy-rules-public/main/rules/streaming/netflix.list
-    path: ./ruleset/netflix.yaml
+    path: ./ruleset/netflix.list
     interval: 86400
 
-  # Social Media Platforms
   telegram:
     type: http
     behavior: classical
+    format: text
     url: https://raw.githubusercontent.com/lwmmedia/Proxy-rules-public/main/rules/social/telegram.list
-    path: ./ruleset/telegram.yaml
+    path: ./ruleset/telegram.list
     interval: 86400
 
   discord:
     type: http
     behavior: classical
+    format: text
     url: https://raw.githubusercontent.com/lwmmedia/Proxy-rules-public/main/rules/social/discord.list
-    path: ./ruleset/discord.yaml
+    path: ./ruleset/discord.list
     interval: 86400
 
   twitter:
     type: http
     behavior: classical
+    format: text
     url: https://raw.githubusercontent.com/lwmmedia/Proxy-rules-public/main/rules/social/twitter.list
-    path: ./ruleset/twitter.yaml
+    path: ./ruleset/twitter.list
     interval: 86400
 
-  # Global Tech Services
   google:
     type: http
     behavior: classical
+    format: text
     url: https://raw.githubusercontent.com/lwmmedia/Proxy-rules-public/main/rules/global/google.list
-    path: ./ruleset/google.yaml
+    path: ./ruleset/google.list
     interval: 86400
 
   microsoft:
     type: http
     behavior: classical
+    format: text
     url: https://raw.githubusercontent.com/lwmmedia/Proxy-rules-public/main/rules/global/microsoft.list
-    path: ./ruleset/microsoft.yaml
+    path: ./ruleset/microsoft.list
     interval: 86400
 
   apple:
     type: http
     behavior: classical
+    format: text
     url: https://raw.githubusercontent.com/lwmmedia/Proxy-rules-public/main/rules/global/apple.list
-    path: ./ruleset/apple.yaml
+    path: ./ruleset/apple.list
     interval: 86400
 
-# Rules
 rules:
-  # Block Ads and Trackers
-  - DOMAIN-SUFFIX,googlesyndication.com,REJECT
-  - DOMAIN-SUFFIX,googleadservices.com,REJECT
-  - DOMAIN-KEYWORD,adservice,REJECT
-  - DOMAIN-KEYWORD,analytics,REJECT
-  - DOMAIN-KEYWORD,doubleclick,REJECT
-
-  # Streaming Services
-  - RULE-SET,youtube,YouTube
-  - RULE-SET,netflix,Netflix
-
-  # Social Media Platforms
-  - RULE-SET,telegram,Telegram
-  - RULE-SET,discord,Discord
-  - RULE-SET,twitter,Twitter
-
-  # Global Tech Services
-  - RULE-SET,google,Google
-  - RULE-SET,microsoft,Microsoft
-
-  # Apple Services - Direct for optimal CDN performance in France/Europe
-  - DOMAIN-SUFFIX,push.apple.com,DIRECT
-  - DOMAIN-SUFFIX,lcdn-locator.apple.com,DIRECT
-  - DOMAIN-SUFFIX,lcdn-registration.apple.com,DIRECT
-  - DOMAIN-SUFFIX,iphone-ld.apple.com,DIRECT
-  - DOMAIN-SUFFIX,mzstatic.com,DIRECT
-  - RULE-SET,apple,DIRECT
-
-  # Local Network
-  - IP-CIDR,192.168.0.0/16,DIRECT
-  - IP-CIDR,10.0.0.0/8,DIRECT
-  - IP-CIDR,172.16.0.0/12,DIRECT
-  - IP-CIDR,127.0.0.0/8,DIRECT
-
-  # France IP - Direct routing for optimal performance
-  - GEOIP,FR,DIRECT
-
-  # Final Rule - Default to direct for France/Europe
-  - MATCH,DIRECT
+  # Local network
+  - 'DOMAIN-SUFFIX,local,DIRECT'
+  - 'DOMAIN,localhost,DIRECT'
+  - 'IP-CIDR,10.0.0.0/8,DIRECT,no-resolve'
+  - 'IP-CIDR,172.16.0.0/12,DIRECT,no-resolve'
+  - 'IP-CIDR,192.168.0.0/16,DIRECT,no-resolve'
+  # Apple
+  - 'DOMAIN-SUFFIX,icloud.com,DIRECT'
+  - 'DOMAIN-SUFFIX,apple.com,DIRECT'
+  # Exception: otherwise blocked by the "malware" keyword
+  - 'DOMAIN-SUFFIX,malwarebytes.com,DIRECT'
+  # Blocking
+  - 'DOMAIN-KEYWORD,malware,REJECT'
+  - 'DOMAIN-SUFFIX,doubleclick.net,REJECT'
+  - 'DOMAIN-SUFFIX,googlesyndication.com,REJECT'
+  - 'DOMAIN-SUFFIX,googleadservices.com,REJECT'
+  - 'DOMAIN-REGEX,(^|\.)(ads?|click|email|pixel)-?tracking[0-9]*\.,REJECT'
+  - 'DOMAIN-REGEX,(^|\.)ads?[0-9]*\.,REJECT'
+  # Services
+  - 'RULE-SET,youtube,YouTube'
+  - 'RULE-SET,netflix,Netflix'
+  - 'RULE-SET,telegram,Telegram'
+  - 'RULE-SET,discord,Discord'
+  - 'RULE-SET,twitter,Twitter'
+  - 'RULE-SET,google,Google'
+  - 'RULE-SET,microsoft,Microsoft'
+  - 'RULE-SET,apple,DIRECT'
+  # Everything else
+  - 'MATCH,DIRECT'

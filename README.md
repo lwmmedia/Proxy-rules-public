@@ -58,11 +58,13 @@ rule-providers:
   YouTube:
     type: http
     behavior: classical
+    format: text
     url: https://raw.githubusercontent.com/lwmmedia/Proxy-rules-public/main/rules/streaming/youtube.list
     interval: 86400
   Netflix:
     type: http
     behavior: classical
+    format: text
     url: https://raw.githubusercontent.com/lwmmedia/Proxy-rules-public/main/rules/streaming/netflix.list
     interval: 86400
 
@@ -283,7 +285,7 @@ proxy-rules/
 
 **Repository**: https://github.com/lwmmedia/Proxy-rules-public  
 **Maintainer**: lwmmedia  
-**Last Updated**: June 2026  
+**Last Updated**: December 2026  
 **Version**: 1.1.0
 
 ⭐ **Star this repo** if you find it useful!
